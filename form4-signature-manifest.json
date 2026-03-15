@@ -1,0 +1,21 @@
+{
+  "name": "附表4民眾簽名版",
+  "short_name": "附表4簽名",
+  "start_url": "./mobile_pwa_form4.html",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#2563eb",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./form4-signature-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./form4-signature-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
