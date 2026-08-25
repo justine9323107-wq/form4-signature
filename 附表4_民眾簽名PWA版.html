@@ -2,332 +2,120 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>附表4_臺北市社勞政聯合促進就業服務｜聯合服務計畫表（電腦完整版｜離線版）</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="manifest" href="form4-signature-manifest.json">
+  <link rel="apple-touch-icon" href="form4-signature-icon-192.png">
+  <title>附表4｜民眾簽名版（PWA）</title>
   <style>
-    :root{
-      --bg:#f6f7f9; --card:#fff; --border:#d7dbe0; --text:#111827; --muted:#6b7280;
-      --primary:#2563eb; --danger:#dc2626; --ok:#16a34a;
-      --radius:14px; --shadow:0 8px 26px rgba(0,0,0,.08); --gap:12px;
+    :root{ --bg:#f6f7f9; --card:#fff; --border:#d7dbe0; --text:#111827; --muted:#6b7280; --primary:#2563eb; --danger:#dc2626; --ok:#16a34a; --radius:16px; --shadow:0 8px 26px rgba(0,0,0,.08); }
+    *{box-sizing:border-box}
+    html,body{overscroll-behavior:none}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+    .wrap{max-width:720px;margin:0 auto;padding:16px}
+    .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:12px 0}
+    h1{font-size:20px;margin:0 0 6px} h2{font-size:16px;margin:0 0 12px}
+    .hint,.subtle{font-size:13px;color:var(--muted);line-height:1.5}
+    label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+    input[type="text"]{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:#fff;color:var(--text);font-size:16px}
+    .btnbar{display:flex;gap:10px;flex-wrap:wrap}
+    button{border:1px solid var(--border);background:#fff;color:var(--text);padding:12px 14px;border-radius:12px;cursor:pointer;font-weight:700;font-size:15px}
+    button.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+    button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+    button.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+    .checkCard{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid var(--border);border-radius:14px;background:#fff}
+    .checkCard input{transform:scale(1.35);margin-top:4px}
+    .canvas{
+      width:100%;height:300px;border:2px dashed #cbd5e1;border-radius:14px;background:#fff;display:block;
+      touch-action:none !important;-ms-touch-action:none !important;overscroll-behavior:contain;
+      -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
     }
-    *{ box-sizing:border-box; }
-    body{ margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif; }
-    header{ position:sticky; top:0; z-index:10; background:rgba(255,255,255,.92); backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--border); padding:14px 16px; }
-    header .row{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
-    header h1{ font-size:16px; margin:0; }
-    header .hint{ font-size:12px; color:var(--muted); margin-top:4px; }
-    .wrap{ max-width:1100px; margin:16px auto 40px; padding:0 16px; }
-    .card{ background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; margin:12px 0; }
-    .card h2{ margin:0 0 12px; font-size:15px; }
-    .grid{ display:grid; gap:var(--gap); }
-    .g2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .g3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
-    @media (max-width:760px){ .g3,.g2{ grid-template-columns:1fr; } }
-    label{ display:block; font-size:12px; color:var(--muted); margin:0 0 6px; }
-    input[type="text"], input[type="date"], textarea, select{ width:100%; padding:10px; border:1px solid var(--border); border-radius:12px; outline:none; background:#fff; color:var(--text); }
-    textarea{ min-height:84px; resize:vertical; }
-    input:focus, textarea:focus, select:focus{ border-color:#93c5fd; box-shadow:0 0 0 3px rgba(37,99,235,.15); }
-    .inline{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-    .chip{ display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--border); border-radius:999px; background:#fff; font-size:13px; }
-    .chip input{ transform:translateY(1px); }
-    .btnbar{ display:flex; gap:10px; flex-wrap:wrap; }
-    button{ border:1px solid var(--border); background:#fff; color:var(--text); padding:9px 12px; border-radius:12px; cursor:pointer; font-weight:600; }
-    button.primary{ background:var(--primary); border-color:var(--primary); color:#fff; }
-    button.danger{ background:var(--danger); border-color:var(--danger); color:#fff; }
-    button.ok{ background:var(--ok); border-color:var(--ok); color:#fff; }
-    .subtle{ font-size:12px; color:var(--muted); }
-    .divider{ height:1px; background:var(--border); margin:14px 0; }
-    .hidden{ display:none !important; }
-    .plan{ border:1px solid var(--border); border-radius:14px; padding:12px; background:#fbfcfe; }
-    .plan-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
-    .plan-title{ font-weight:800; font-size:14px; }
-    .plan-actions{ display:flex; gap:8px; flex-wrap:wrap; }
-    .mini{ padding:7px 10px; border-radius:10px; font-size:12px; }
-    .goals{ display:grid; gap:10px; grid-template-columns:minmax(240px,1fr) minmax(240px,1fr); }
-    @media (max-width:900px){ .goals{ grid-template-columns:1fr; } }
-    .sigwrap{ display:grid; gap:16px; grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr); align-items:start; }
-    @media (max-width:900px){ .sigwrap{ grid-template-columns:1fr; } }
-    .sigbox{ border:1px solid var(--border); border-radius:14px; padding:14px; background:#fff; }
-    .signaturePreviewFrame,.stampPreviewFrame{
-      border:1px dashed #cbd5e1; border-radius:14px; background:#fff;
-      display:flex; align-items:center; justify-content:center; overflow:hidden;
-      min-height:150px; margin-top:10px; padding:12px;
-    }
-    .stampPreviewFrame{ min-height:120px; }
-    .signatureCanvasWrap{ margin-top:12px; padding-top:12px; border-top:1px dashed var(--border); }
-    .canvas{ width:100%; height:220px; border:1px dashed #cbd5e1; border-radius:12px; background:#fff; touch-action:none; -ms-touch-action:none; overscroll-behavior:contain; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; display:block; }
-    .preview{ border:none; border-radius:0; background:transparent; display:none; margin:0; object-fit:contain; max-width:100%; }
-    .clientSignaturePreview{ width:100%; max-height:150px; }
-    .stampPreview{ width:3cm; height:0.8cm; max-width:100%; max-height:100%; display:block; }
-    @media screen{ .stampPreview{ width:260px; height:auto; max-height:90px; } }
-    .readonlyCard{ padding:12px; border:1px solid var(--border); border-radius:14px; background:#f9fafb; }
-    @media print{
-      header{ position:static; backdrop-filter:none; }
-      .btnbar, .plan-actions, .subtle, .hint, .no-print{ display:none !important; }
-      body{ background:#fff; }
-      .card{ box-shadow:none; }
-      .wrap{ max-width:none; margin:0; padding:0; }
-      input, textarea, select{ border:1px solid #999; }
-      .plan{ background:#fff; }
-      .stampPreview{ width:3.0cm !important; height:0.8cm !important; display:block !important; margin:0 auto !important; object-fit:contain !important; }
-      .clientSignaturePreview{ width:100% !important; max-height:3.2cm !important; display:block !important; }
-      .preview{ display:block !important; }
-      .signatureCanvasWrap, #btnClearClientSaved, #btnClearClientPad, #btnSaveClientSig, #btnSaveStamp, #btnClearStampSaved, #swStampFile, label[for=swStampFile]{ display:none !important; }
-      .signaturePreviewFrame,.stampPreviewFrame{ border:none !important; padding:0 !important; min-height:auto !important; margin-top:8px !important; }
-    }
+    .preview{display:none;width:100%;border:1px dashed #cbd5e1;border-radius:12px;background:#fff;object-fit:contain;margin-top:10px}
+    .readonlyValue{font-size:18px;font-weight:700;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:#f9fafb}
+    .installHint{margin-top:8px;padding:10px 12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;color:#1d4ed8;font-size:13px}
+    @media print{ .btnbar,.hint,.installHint{display:none!important}.card{box-shadow:none} }
   </style>
 </head>
 <body>
-<header>
-  <div class="row">
-    <div>
-      <h1>附表4、臺北市社勞政聯合促進就業服務｜聯合服務計畫表（電腦完整版｜離線版）</h1>
-      <div class="hint">依附表4欄位順序：填寫日期、案號/個案姓名/出生日期、性別/身分證字號/開案日、開案分級、壹計畫內容、貳其他補充、已確認並同意輔導計劃、個案簽名、社工簽名。手機簽名 JSON 匯入時只更新民眾簽名與同意勾選。PDF 原欄位含「□ 已確認並同意輔導計劃、個案簽名、社工簽名」。</div>
+  <div class="wrap">
+    <div class="card">
+      <h1>附表4｜民眾簽名版</h1>
+      <div class="hint">此版供 iPhone / iPad / Android 現場簽名使用。由社工輸入案號與姓名後，請民眾勾選「已確認並同意輔導計劃」並簽名，再匯出 JSON 給電腦版匯入。</div>
+      <div class="installHint">iPhone / iPad：請用 Safari 開啟。Android：請用 Chrome 開啟。若更新後仍無法簽名，請先重新整理或清除該網站快取後再測試。</div>
     </div>
-    <div class="btnbar no-print">
-      <button class="primary" id="btnExport">匯出 JSON</button>
-      <label class="chip" style="cursor:pointer;">
-        匯入 JSON
-        <input type="file" id="fileImport" accept="application/json" style="display:none;">
+
+    <div class="card">
+      <div class="btnbar"><button class="primary" id="btnExport">匯出簽名 JSON</button></div>
+    </div>
+
+    <div class="card">
+      <h2>案件資訊</h2>
+      <label for="caseNo">案號</label>
+      <input type="text" id="caseNo" placeholder="請由社工輸入案號">
+      <div style="height:10px"></div>
+      <label for="caseName">姓名</label>
+      <input type="text" id="caseName" placeholder="請由社工輸入姓名">
+      <div style="height:10px"></div>
+      <label>簽名日期</label>
+      <div class="readonlyValue" id="signDateText"></div>
+    </div>
+
+    <div class="card">
+      <h2>民眾確認</h2>
+      <label class="checkCard">
+        <input type="checkbox" id="agreedPlan">
+        <span><strong>已確認並同意輔導計劃</strong><br><span class="subtle">請民眾閱讀後勾選，再進行簽名。</span></span>
       </label>
-      <button id="btnPrint">列印</button>
-      <button class="danger" id="btnClear">清空表單</button>
+    </div>
+
+    <div class="card">
+      <h2>民眾簽名</h2>
+      <div class="hint">請在下方簽名框內以手指、觸控筆或滑鼠簽名。</div>
+      <canvas id="sigCanvas" class="canvas" aria-label="client signature canvas"></canvas>
+      <div class="btnbar" style="margin-top:12px">
+        <button class="ok" id="btnSaveSig">儲存簽名</button>
+        <button id="btnClearPad">清除畫布</button>
+        <button class="danger" id="btnClearSaved">清除已儲存</button>
+      </div>
+      <input type="hidden" id="clientSigSaved">
+      <img id="clientSigPreview" class="preview" alt="個案簽名預覽">
+      <div class="subtle" id="sigHint">尚未儲存簽名。</div>
     </div>
   </div>
-</header>
-
-<div class="wrap">
-  <section class="card">
-    <h2>填寫日期</h2>
-    <div class="grid g3">
-      <div>
-        <label for="fillDate">填寫日期（自動帶入當日，可手動修改）</label>
-        <input type="date" id="fillDate" />
-      </div>
-      <div class="subtle" style="align-self:end;">日期欄位皆可點選日曆（出生日期、開案日、計畫期間等）。</div>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>基本資料</h2>
-    <div class="grid g3">
-      <div>
-        <label for="caseNo">案號</label>
-        <input type="text" id="caseNo" placeholder="例：AA1115XXXXX" />
-      </div>
-      <div>
-        <label for="caseName">個案姓名</label>
-        <input type="text" id="caseName" placeholder="例：王小明" />
-      </div>
-      <div>
-        <label for="birthDate">出生日期</label>
-        <input type="date" id="birthDate" />
-      </div>
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="grid g3">
-      <div>
-        <label>性別</label>
-        <div class="inline" role="group" aria-label="性別">
-          <label class="chip"><input type="radio" name="gender" value="男"> 男</label>
-          <label class="chip"><input type="radio" name="gender" value="女"> 女</label>
-        </div>
-      </div>
-      <div>
-        <label for="idNo">身分證字號</label>
-        <input type="text" id="idNo" placeholder="例：A123456789" autocomplete="off" />
-      </div>
-      <div>
-        <label for="openDate">開案日</label>
-        <input type="date" id="openDate" />
-      </div>
-    </div>
-
-    <div class="divider"></div>
-
-    <div>
-      <label>開案分級</label>
-      <div class="inline" role="group" aria-label="開案分級">
-        <label class="chip"><input type="radio" name="openLevel" value="高密度"> 高密度</label>
-        <label class="chip"><input type="radio" name="openLevel" value="中密度"> 中密度</label>
-        <label class="chip"><input type="radio" name="openLevel" value="低密度"> 低密度</label>
-        <label class="chip"><input type="radio" name="openLevel" value="追蹤穩定就業"> 追蹤穩定就業</label>
-      </div>
-    </div>
-
-    <details style="margin-top:12px;">
-      <summary style="cursor:pointer; font-weight:700;">補充聯絡資訊（如需）</summary>
-      <div class="grid g2" style="margin-top:10px;">
-        <div>
-          <label for="homePhone">住家電話</label>
-          <input type="text" id="homePhone" inputmode="tel" placeholder="例：02-23456789" />
-        </div>
-        <div>
-          <label for="mobilePhone">手機</label>
-          <input type="text" id="mobilePhone" inputmode="tel" placeholder="例：0912345678" />
-        </div>
-      </div>
-    </details>
-  </section>
-
-  <section class="card">
-    <div class="row2">
-      <h2 style="margin:0;">壹、確定個案的就業或職訓方向，訂定短、中、長期服務目標與計畫</h2>
-      <div class="no-print">
-        <button class="ok mini" id="btnAddPlan">＋向下新增一筆計畫</button>
-      </div>
-    </div>
-    <div class="subtle">計畫型態預設短/中/長期各一筆；可新增多筆。型態選「其他」顯示自訂欄位；目標勾「其他」顯示補充說明。</div>
-    <div id="plansContainer" style="margin-top:12px; display:grid; gap:12px;"></div>
-  </section>
-
-  <section class="card">
-    <h2>貳、其他補充事項</h2>
-    <label for="otherNotes">補充說明</label>
-    <textarea id="otherNotes" placeholder="可填寫補充事項、跨單位協作、特殊狀況說明等。"></textarea>
-  </section>
-
-  <section class="card">
-    <h2>已確認並同意輔導計劃（僅能由手機簽名版匯入）</h2>
-    <div class="readonlyCard">
-      <label class="chip">
-        <input type="checkbox" id="clientConsentDisplay" disabled>
-        已確認並同意輔導計劃
-      </label>
-      <div class="subtle" style="margin-top:8px;">社工在此版面無法手動勾選，只能透過手機簽名 JSON 匯入更新。</div>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>簽名與簽章</h2>
-    <div class="sigwrap">
-      <div class="sigbox">
-        <div class="row2">
-          <div style="font-weight:800;">個案簽名</div>
-          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="mini danger" id="btnClearClientSaved">清除已儲存</button>
-          </div>
-        </div>
-        <div class="subtle">手機簽名 JSON 匯入後，會直接保留原始簽名比例顯示與儲存，不再塞回畫布拉伸。列印時僅輸出下方「已儲存簽名」。</div>
-        <div class="signaturePreviewFrame">
-          <img id="clientSigPreview" class="preview clientSignaturePreview" alt="個案簽名預覽">
-        </div>
-        <div class="subtle" id="clientSigHint" style="margin-top:8px;">尚未儲存簽名。</div>
-        <input type="hidden" id="clientSigSaved" />
-
-        <div class="signatureCanvasWrap no-print">
-          <label style="font-weight:700; color:var(--text);">直接於電腦補簽（如有需要）</label>
-          <div class="subtle" style="margin:6px 0 10px;">若非手機匯入，也可用滑鼠直接簽名。儲存後會更新上方「已儲存簽名」。</div>
-          <canvas id="clientSigCanvas" class="canvas" aria-label="client signature canvas"></canvas>
-          <div class="btnbar" style="margin-top:10px;">
-            <button class="ok" id="btnSaveClientSig">儲存簽名</button>
-            <button id="btnClearClientPad">清除畫布</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="sigbox">
-        <div class="row2">
-          <div style="font-weight:800;">社工簽名（上傳電子職名章圖檔）</div>
-          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
-            <label class="chip" style="cursor:pointer;">
-              上傳圖檔
-              <input type="file" id="swStampFile" accept="image/*" style="display:none;">
-            </label>
-            <button class="mini ok" id="btnSaveStamp">儲存職章</button>
-            <button class="mini danger" id="btnClearStampSaved">清除已儲存</button>
-          </div>
-        </div>
-        <div class="subtle">職名章顯示與列印固定以 3.0 公分 × 0.8 公分為基準。</div>
-        <div class="stampPreviewFrame">
-          <img id="swStampPreview" class="preview stampPreview" alt="社工職名章預覽">
-        </div>
-        <div class="subtle" id="swStampHint" style="margin-top:8px;">尚未儲存職名章（先上傳圖檔，再按「儲存職章」）。</div>
-        <input type="hidden" id="swStampTemp" />
-        <input type="hidden" id="swStampTempName" />
-        <input type="hidden" id="swStampSaved" />
-        <input type="hidden" id="swStampSavedName" />
-      </div>
-    </div>
-  </section>
-</div>
 
 <script>
-const $ = (sel) => document.querySelector(sel);
-const $$ = (sel) => Array.from(document.querySelectorAll(sel));
-function todayISO(){ const d = new Date(); const pad=(n)=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
-function downloadTextFile(filename, text){ const blob = new Blob([text], {type:'application/json;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},0); }
-function readFileAsText(file){ return new Promise((resolve,reject)=>{ const fr=new FileReader(); fr.onload=()=>resolve(fr.result); fr.onerror=()=>reject(fr.error); fr.readAsText(file); }); }
-function readFileAsDataURL(file){ return new Promise((resolve,reject)=>{ const fr=new FileReader(); fr.onload=()=>resolve(fr.result); fr.onerror=()=>reject(fr.error); fr.readAsDataURL(file); }); }
-function setRadio(name, value){ $$(`input[name="${name}"]`).forEach(r => r.checked = (r.value === value)); }
-function getRadio(name){ const r = $$(`input[name="${name}"]`).find(x => x.checked); return r ? r.value : ''; }
-function setChecks(container, values){ const set = new Set(values || []); container.querySelectorAll('input[type="checkbox"]').forEach(cb=>cb.checked = set.has(cb.value)); }
-function getChecks(container){ return Array.from(container.querySelectorAll('input[type="checkbox"]')).filter(cb=>cb.checked).map(cb=>cb.value); }
-function show(el, on){ if(!el) return; el.classList.toggle('hidden', !on); }
-
-const GOAL_OPTIONS = ['關係建立','改善家庭經濟','改善家庭關係','排除或降低就業阻力','強化資源連結以提升個人生活適應能力','其他','達成服務目標建議結案(進入結案評估)'];
-
-function planTemplate(planId, presetType='短期計畫'){
-  const div = document.createElement('div');
-  div.className = 'plan';
-  div.dataset.planId = planId;
-  div.innerHTML = `
-    <div class="plan-head">
-      <div class="plan-title">計畫型態：
-        <select class="planType" aria-label="計畫型態">
-          <option value="短期計畫">短期計畫</option>
-          <option value="中期計畫">中期計畫</option>
-          <option value="長期計畫">長期計畫</option>
-          <option value="其他">其他（自訂）</option>
-        </select>
-      </div>
-      <div class="plan-actions no-print">
-        <button class="mini btnDup">複製此筆</button>
-        <button class="mini danger btnDel" style="border-color:#ef4444;">刪除此筆</button>
-      </div>
-    </div>
-    <div class="grid g3">
-      <div><label>期間（起）</label><input type="date" class="planStart" /></div>
-      <div><label>期間（迄）</label><input type="date" class="planEnd" /></div>
-      <div class="typeOtherWrap hidden"><label>自訂計畫型態</label><input type="text" class="planTypeOther" placeholder="例：強化就業穩定期追蹤" /></div>
-    </div>
-    <div class="divider"></div>
-    <div class="goals">
-      <div>
-        <label>服務目標</label>
-        <div class="inline goalsBox"></div>
-        <div class="goalOtherWrap hidden" style="margin-top:10px;"><label>「其他」補充說明</label><input type="text" class="goalOtherText" placeholder="當勾選『其他』時，請補充說明" /></div>
-      </div>
-      <div>
-        <label>服務計畫</label><textarea class="servicePlan" placeholder="例：每週1次面談追蹤求職進度、協助盤點家庭資源與就業阻力、連結就服/社福資源、安排履歷健診或職訓諮詢。"></textarea>
-        <label style="margin-top:10px;">執行方式</label><textarea class="executionMethod" placeholder="例：電訪＋面談並行、每月跨單位討論1次、陪同辦理補助/求職登記、視需要轉介心理支持或其他福利服務。"></textarea>
-      </div>
-    </div>`;
-  const box = div.querySelector('.goalsBox');
-  GOAL_OPTIONS.forEach(opt=>{ const id=`goal_${planId}_${opt.replace(/\W/g,'_')}`; const lab=document.createElement('label'); lab.className='chip'; lab.setAttribute('for', id); lab.innerHTML=`<input id="${id}" type="checkbox" value="${opt}"> ${opt}`; box.appendChild(lab); });
-  div.querySelector('.planType').value = presetType;
-  div.querySelector('.btnDel').addEventListener('click', ()=>div.remove());
-  div.querySelector('.btnDup').addEventListener('click', ()=>{ const data=getPlanData(div); const newDiv=planTemplate(crypto.randomUUID(), data.type === '其他' ? '其他' : data.type); $('#plansContainer').appendChild(newDiv); setPlanData(newDiv, data); });
-  const typeSel=div.querySelector('.planType'); const typeOtherWrap=div.querySelector('.typeOtherWrap');
-  typeSel.addEventListener('change', ()=>{ const isOther = typeSel.value === '其他'; show(typeOtherWrap, isOther); if(!isOther) div.querySelector('.planTypeOther').value=''; });
-  show(typeOtherWrap, presetType === '其他');
-  const goalOtherWrap=div.querySelector('.goalOtherWrap');
-  const syncGoalOther=()=>{ const on = getChecks(box).includes('其他'); show(goalOtherWrap, on); if(!on) div.querySelector('.goalOtherText').value=''; };
-  box.addEventListener('change', syncGoalOther); syncGoalOther();
-  return div;
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./form4-signature-sw.js').catch(console.error);
+  });
 }
-function getPlanData(planEl){ return { type: planEl.querySelector('.planType').value, typeOther: planEl.querySelector('.planTypeOther').value || '', periodStart: planEl.querySelector('.planStart').value || '', periodEnd: planEl.querySelector('.planEnd').value || '', goals: getChecks(planEl.querySelector('.goalsBox')), goalOtherText: planEl.querySelector('.goalOtherText').value || '', servicePlan: planEl.querySelector('.servicePlan').value || '', executionMethod: planEl.querySelector('.executionMethod').value || '' }; }
-function setPlanData(planEl, data){ planEl.querySelector('.planType').value = data.type || '短期計畫'; const isOtherType = planEl.querySelector('.planType').value === '其他'; show(planEl.querySelector('.typeOtherWrap'), isOtherType); planEl.querySelector('.planTypeOther').value = isOtherType ? (data.typeOther || '') : ''; planEl.querySelector('.planStart').value = data.periodStart || ''; planEl.querySelector('.planEnd').value = data.periodEnd || ''; setChecks(planEl.querySelector('.goalsBox'), data.goals || []); const hasOtherGoal = (data.goals || []).includes('其他'); show(planEl.querySelector('.goalOtherWrap'), hasOtherGoal); planEl.querySelector('.goalOtherText').value = hasOtherGoal ? (data.goalOtherText || '') : ''; planEl.querySelector('.servicePlan').value = data.servicePlan || ''; planEl.querySelector('.executionMethod').value = data.executionMethod || ''; }
+const $ = (sel) => document.querySelector(sel);
+function todayISO(){ const d=new Date(); const pad=(n)=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function exportJsonFile(filename, text){ const blob=new Blob([text],{type:'application/json;charset=utf-8'}); return new File([blob], filename, {type:'application/json'}); }
+async function shareOrDownloadJson(filename, text){
+  const file = exportJsonFile(filename, text);
+  if (navigator.canShare && navigator.canShare({ files:[file] })) {
+    await navigator.share({ files:[file], title: filename, text:'附表4 民眾簽名 JSON' });
+  } else {
+    const a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download=filename; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},0);
+  }
+}
 
 function makeSigPad(canvas){
   const ctx = canvas.getContext('2d');
   let drawing = false;
   let hasInk = false;
+  let activePointerId = null;
   let lastX = 0;
   let lastY = 0;
-  let activePointerId = null;
+
+  function configureContext(){
+    ctx.lineWidth = 2.5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#111827';
+    ctx.fillStyle = '#111827';
+  }
 
   function drawImageContain(img, width, height){
     const scale = Math.min(width / img.width, height / img.height);
@@ -338,136 +126,83 @@ function makeSigPad(canvas){
     ctx.drawImage(img, dx, dy, drawW, drawH);
   }
 
-  function setPenStyle(){
-    ctx.lineWidth = 2.4;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#111827';
-  }
-
   function resizeCanvas(){
     const rect = canvas.getBoundingClientRect();
-    if(rect.width <= 0 || rect.height <= 0) return;
-
     const ratio = Math.max(window.devicePixelRatio || 1, 1);
-    const saved = hasInk ? canvas.toDataURL('image/png') : '';
+    let oldData = '';
+    if(hasInk){ try{ oldData = canvas.toDataURL('image/png'); }catch(err){} }
 
     canvas.width = Math.max(1, Math.round(rect.width * ratio));
     canvas.height = Math.max(1, Math.round(rect.height * ratio));
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    setPenStyle();
-    ctx.clearRect(0, 0, rect.width, rect.height);
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    configureContext();
+    ctx.clearRect(0,0,rect.width,rect.height);
 
-    if(saved){
+    if(oldData){
       const img = new Image();
-      img.onload = () => drawImageContain(img, rect.width, rect.height);
-      img.src = saved;
+      img.onload = ()=> drawImageContain(img, rect.width, rect.height);
+      img.src = oldData;
     }
   }
 
-  function getPointFromClient(clientX, clientY){
+  function getPoint(e){
     const rect = canvas.getBoundingClientRect();
-    return {
-      x: clientX - rect.left,
-      y: clientY - rect.top
-    };
+    return { x:e.clientX-rect.left, y:e.clientY-rect.top };
   }
 
-  function beginAt(clientX, clientY){
-    const p = getPointFromClient(clientX, clientY);
+  function beginDraw(e){
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
     drawing = true;
+    activePointerId = e.pointerId;
+    const p = getPoint(e);
     lastX = p.x;
     lastY = p.y;
+    try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+
+    // 部分 Samsung / Android 第一筆移動前先畫一個極小點，避免看似沒有反應
+    ctx.beginPath();
+    ctx.arc(lastX, lastY, 1.25, 0, Math.PI * 2);
+    ctx.fill();
+    hasInk = true;
   }
 
-  function drawTo(clientX, clientY){
+  function draw(e){
     if(!drawing) return;
-    const p = getPointFromClient(clientX, clientY);
+    if(activePointerId !== null && e.pointerId !== activePointerId) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const p = getPoint(e);
     ctx.beginPath();
-    ctx.moveTo(lastX, lastY);
-    ctx.lineTo(p.x, p.y);
+    ctx.moveTo(lastX,lastY);
+    ctx.lineTo(p.x,p.y);
     ctx.stroke();
     lastX = p.x;
     lastY = p.y;
     hasInk = true;
   }
 
-  function stopDrawing(){
+  function endDraw(e){
+    if(!drawing) return;
+    if(activePointerId !== null && e.pointerId !== activePointerId) return;
+    e.preventDefault();
+    e.stopPropagation();
     drawing = false;
+    try{
+      if(canvas.hasPointerCapture && canvas.hasPointerCapture(e.pointerId)){
+        canvas.releasePointerCapture(e.pointerId);
+      }
+    }catch(err){}
     activePointerId = null;
   }
 
-  /*
-   * Pointer Events 為主：
-   * Windows/macOS 滑鼠、Android Chrome、iPhone/iPad Safari、觸控筆共用同一套事件。
-   * 不綁 pointerleave，避免 Android 手指略移出畫布時被提前中止。
-   */
-  if(window.PointerEvent){
-    canvas.addEventListener('pointerdown', (e)=>{
-      if(e.pointerType === 'mouse' && e.button !== 0) return;
-      activePointerId = e.pointerId;
-      beginAt(e.clientX, e.clientY);
-      try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
-      e.preventDefault();
-    }, {passive:false});
-
-    canvas.addEventListener('pointermove', (e)=>{
-      if(!drawing) return;
-      if(activePointerId !== null && e.pointerId !== activePointerId) return;
-      drawTo(e.clientX, e.clientY);
-      e.preventDefault();
-    }, {passive:false});
-
-    const finishPointer = (e)=>{
-      if(activePointerId !== null && e.pointerId !== activePointerId) return;
-      stopDrawing();
-      try{
-        if(canvas.hasPointerCapture && canvas.hasPointerCapture(e.pointerId)){
-          canvas.releasePointerCapture(e.pointerId);
-        }
-      }catch(err){}
-      e.preventDefault();
-    };
-
-    canvas.addEventListener('pointerup', finishPointer, {passive:false});
-    canvas.addEventListener('pointercancel', finishPointer, {passive:false});
-  }else{
-    // 舊版瀏覽器 fallback：Touch + Mouse
-    canvas.addEventListener('touchstart', (e)=>{
-      const t = e.changedTouches && e.changedTouches[0];
-      if(!t) return;
-      beginAt(t.clientX, t.clientY);
-      e.preventDefault();
-    }, {passive:false});
-
-    canvas.addEventListener('touchmove', (e)=>{
-      const t = e.changedTouches && e.changedTouches[0];
-      if(!t || !drawing) return;
-      drawTo(t.clientX, t.clientY);
-      e.preventDefault();
-    }, {passive:false});
-
-    canvas.addEventListener('touchend', (e)=>{
-      stopDrawing();
-      e.preventDefault();
-    }, {passive:false});
-    canvas.addEventListener('touchcancel', (e)=>{
-      stopDrawing();
-      e.preventDefault();
-    }, {passive:false});
-
-    canvas.addEventListener('mousedown', (e)=>{
-      if(e.button !== 0) return;
-      beginAt(e.clientX, e.clientY);
-      e.preventDefault();
-    });
-    window.addEventListener('mousemove', (e)=>{
-      if(!drawing) return;
-      drawTo(e.clientX, e.clientY);
-      e.preventDefault();
-    });
-    window.addEventListener('mouseup', ()=>stopDrawing());
-  }
+  canvas.style.touchAction = 'none';
+  canvas.addEventListener('pointerdown', beginDraw, {passive:false});
+  canvas.addEventListener('pointermove', draw, {passive:false});
+  canvas.addEventListener('pointerup', endDraw, {passive:false});
+  canvas.addEventListener('pointercancel', endDraw, {passive:false});
+  // 刻意不使用 pointerleave，避免 Samsung / Android 手指稍微偏移就中止簽名
 
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
@@ -475,83 +210,69 @@ function makeSigPad(canvas){
   return {
     clear(){
       const rect = canvas.getBoundingClientRect();
-      ctx.clearRect(0, 0, rect.width, rect.height);
-      hasInk = false;
+      ctx.clearRect(0,0,rect.width,rect.height);
       drawing = false;
+      hasInk = false;
       activePointerId = null;
     },
-    toDataURL(){
-      return canvas.toDataURL('image/png');
-    },
+    toDataURL(){ return canvas.toDataURL('image/png'); },
     loadDataURL(dataUrl){
       const rect = canvas.getBoundingClientRect();
-      ctx.clearRect(0, 0, rect.width, rect.height);
-      hasInk = false;
-      if(!dataUrl) return;
+      ctx.clearRect(0,0,rect.width,rect.height);
+      if(!dataUrl){ hasInk = false; return; }
       const img = new Image();
-      img.onload = ()=>{
-        drawImageContain(img, rect.width, rect.height);
-        hasInk = true;
-      };
+      img.onload = ()=>{ drawImageContain(img, rect.width, rect.height); hasInk = true; };
       img.src = dataUrl;
     },
-    isBlank(){
-      return !hasInk;
-    }
+    isBlank(){ return !hasInk; }
   };
 }
 
-function refreshClientSigPreview(){ const dataUrl = $('#clientSigSaved').value; const img = $('#clientSigPreview'); const hint = $('#clientSigHint'); if(dataUrl){ img.src = dataUrl; img.style.display = 'block'; hint.textContent = '已儲存簽名 ✅（列印僅輸出此區塊）'; } else { img.removeAttribute('src'); img.style.display = 'none'; hint.textContent = '尚未儲存簽名。'; } }
-function refreshStampPreview(){ const saved=$('#swStampSaved').value; const temp=$('#swStampTemp').value; const dataUrl=saved||temp; const name=saved?$('#swStampSavedName').value:$('#swStampTempName').value; const img=$('#swStampPreview'); const hint=$('#swStampHint'); if(dataUrl){ img.src=dataUrl; img.style.display='block'; hint.textContent = saved ? (name?`已儲存：${name} ✅`:'已儲存職名章 ✅') : (name?`已上傳待儲存：${name}（請按「儲存職章」）`:'已上傳待儲存（請按「儲存職章」）'); } else { img.removeAttribute('src'); img.style.display='none'; hint.textContent='尚未儲存職名章（先上傳圖檔，再按「儲存職章」）。'; } }
-
-function gatherForm(){ return { schema:'tpe-soc-labor-form4/v4', generatedAt:new Date().toISOString(), header:{ fillDate:$('#fillDate').value || '' }, caseInfo:{ caseNo:$('#caseNo').value || '', caseName:$('#caseName').value || '', birthDate:$('#birthDate').value || '', gender:getRadio('gender'), idNo:$('#idNo').value || '', openDate:$('#openDate').value || '', openLevel:getRadio('openLevel'), homePhone:$('#homePhone').value || '', mobilePhone:$('#mobilePhone').value || '' }, part1:{ plans:Array.from($('#plansContainer').children).map(getPlanData) }, part2:{ otherNotes:$('#otherNotes').value || '' }, clientConfirmation:{ agreedPlan:$('#clientConsentDisplay').checked }, signatures:{ clientSignature:$('#clientSigSaved').value || '', socialWorkerStamp:{ filename:$('#swStampSavedName').value || '', dataUrl:$('#swStampSaved').value || '' } } }; }
-
-function populateForm(data){ $('#fillDate').value = data.header?.fillDate || data.fillDate || ''; const ci=data.caseInfo || {}; $('#caseNo').value = ci.caseNo || ''; $('#caseName').value = ci.caseName || ''; $('#birthDate').value = ci.birthDate || ''; setRadio('gender', ci.gender || ''); $('#idNo').value = ci.idNo || ''; $('#openDate').value = ci.openDate || ''; setRadio('openLevel', ci.openLevel || ''); $('#homePhone').value = ci.homePhone || ''; $('#mobilePhone').value = ci.mobilePhone || ''; $('#plansContainer').innerHTML=''; const plans = Array.isArray(data.part1?.plans) ? data.part1.plans : []; if(plans.length){ plans.forEach(p=>{ const el=planTemplate(crypto.randomUUID(), p.type || '短期計畫'); $('#plansContainer').appendChild(el); setPlanData(el,p); }); } else { seedDefaultPlans(); } $('#otherNotes').value = data.part2?.otherNotes || ''; $('#clientConsentDisplay').checked = !!data.clientConfirmation?.agreedPlan; $('#clientSigSaved').value = data.signatures?.clientSignature || ''; clientPad.clear(); refreshClientSigPreview(); const sw = data.signatures?.socialWorkerStamp || {}; $('#swStampSaved').value = sw.dataUrl || ''; $('#swStampSavedName').value = sw.filename || ''; $('#swStampTemp').value=''; $('#swStampTempName').value=''; refreshStampPreview(); }
-
-function importSignatureJson(data){
-  const incomingNo = data.caseInfo?.caseNo || '';
-  const incomingName = data.caseInfo?.caseName || '';
-  const currentNo = $('#caseNo').value || '';
-  const currentName = $('#caseName').value || '';
-
-  if(currentNo && incomingNo && currentNo !== incomingNo){
-    alert(`匯入失敗：手機簽名 JSON 的案號（${incomingNo}）與目前表單案號（${currentNo}）不一致。`);
-    return;
-  }
-  if(!currentNo && incomingNo) $('#caseNo').value = incomingNo;
-
-  if(currentName && incomingName && currentName !== incomingName){
-    const ok = confirm(`手機簽名 JSON 的姓名（${incomingName}）與目前表單姓名（${currentName}）不同，仍要更新簽名與同意勾選嗎？`);
-    if(!ok) return;
-  }
-  if(!currentName && incomingName) $('#caseName').value = incomingName;
-
-  $('#clientConsentDisplay').checked = !!data.clientConfirmation?.agreedPlan;
-  $('#clientSigSaved').value = data.signatures?.clientSignature || '';
-  clientPad.clear();
-  refreshClientSigPreview();
-  alert('已匯入手機簽名 JSON，並更新個案簽名與同意勾選 ✅');
+function refreshClientSigPreview(){
+  const dataUrl=$('#clientSigSaved').value;
+  const img=$('#clientSigPreview');
+  const hint=$('#sigHint');
+  if(dataUrl){ img.src=dataUrl; img.style.display='block'; hint.textContent='已儲存簽名 ✅'; }
+  else { img.removeAttribute('src'); img.style.display='none'; hint.textContent='尚未儲存簽名。'; }
 }
 
-function seedDefaultPlans(){ ['短期計畫','中期計畫','長期計畫'].forEach(t=>$('#plansContainer').appendChild(planTemplate(crypto.randomUUID(), t))); }
-$('#fillDate').value = todayISO();
-seedDefaultPlans();
-const clientPad = makeSigPad($('#clientSigCanvas'));
+$('#signDateText').textContent = todayISO();
+const clientPad = makeSigPad($('#sigCanvas'));
 refreshClientSigPreview();
-refreshStampPreview();
 
-$('#btnAddPlan').addEventListener('click', ()=>$('#plansContainer').appendChild(planTemplate(crypto.randomUUID(), '短期計畫')));
-$('#btnExport').addEventListener('click', ()=>{ const data=gatherForm(); const safeName=(data.caseInfo.caseNo || data.caseInfo.caseName || '未命名').replace(/[\\/:*?"<>|]/g,'_'); downloadTextFile(`附表4_${safeName}_${(data.header.fillDate||todayISO())}.json`, JSON.stringify(data, null, 2)); });
-$('#fileImport').addEventListener('change', async (e)=>{ const file=e.target.files && e.target.files[0]; if(!file) return; try{ const text=await readFileAsText(file); const data=JSON.parse(text); if(!data || typeof data !== 'object'){ alert('JSON 內容格式不正確。'); return; } const schema = data.schema || ''; if(schema === 'tpe-soc-labor-form4-signature/v2' || schema === 'tpe-soc-labor-form4-signature/v1'){ importSignatureJson(data); } else { populateForm(data); alert('匯入完成 ✅'); } } catch(err){ console.error(err); alert('匯入失敗：請確認檔案為正確 JSON。'); } finally { e.target.value=''; } });
-$('#btnPrint').addEventListener('click', ()=>window.print());
-$('#btnClear').addEventListener('click', ()=>{ if(!confirm('確定要清空表單？（未匯出會消失）')) return; $('#fillDate').value=todayISO(); $('#caseNo').value=''; $('#caseName').value=''; $('#birthDate').value=''; setRadio('gender',''); $('#idNo').value=''; $('#openDate').value=''; setRadio('openLevel',''); $('#homePhone').value=''; $('#mobilePhone').value=''; $('#plansContainer').innerHTML=''; seedDefaultPlans(); $('#otherNotes').value=''; $('#clientConsentDisplay').checked=false; clientPad.clear(); $('#clientSigSaved').value=''; refreshClientSigPreview(); $('#swStampTemp').value=''; $('#swStampTempName').value=''; $('#swStampSaved').value=''; $('#swStampSavedName').value=''; refreshStampPreview(); });
-$('#btnClearClientPad').addEventListener('click', ()=>clientPad.clear());
-$('#btnSaveClientSig').addEventListener('click', ()=>{ if(clientPad.isBlank()){ alert('畫布是空的：請先簽名再儲存。'); return; } $('#clientSigSaved').value = clientPad.toDataURL(); refreshClientSigPreview(); alert('已儲存個案簽名 ✅'); });
-$('#btnClearClientSaved').addEventListener('click', ()=>{ if(!confirm('要清除已儲存的個案簽名嗎？')) return; $('#clientSigSaved').value=''; clientPad.clear(); refreshClientSigPreview(); });
-$('#swStampFile').addEventListener('change', async (e)=>{ const file=e.target.files && e.target.files[0]; if(!file) return; try{ if(!String(file.type||'').startsWith('image/')){ alert('請上傳圖片檔（PNG/JPG）。'); return; } const dataUrl=await readFileAsDataURL(file); $('#swStampTemp').value=dataUrl; $('#swStampTempName').value=file.name || ''; refreshStampPreview(); } catch(err){ console.error(err); alert('讀取圖檔失敗，請換一張再試。'); } finally { e.target.value=''; } });
-$('#btnSaveStamp').addEventListener('click', ()=>{ const temp=$('#swStampTemp').value; if(!temp){ alert('目前沒有上傳待儲存的圖檔。先上傳再儲存～'); return; } $('#swStampSaved').value=temp; $('#swStampSavedName').value=$('#swStampTempName').value || ''; $('#swStampTemp').value=''; $('#swStampTempName').value=''; refreshStampPreview(); alert('已儲存社工職名章 ✅'); });
-$('#btnClearStampSaved').addEventListener('click', ()=>{ if(!confirm('要清除已儲存的社工職名章嗎？')) return; $('#swStampSaved').value=''; $('#swStampSavedName').value=''; $('#swStampTemp').value=''; $('#swStampTempName').value=''; refreshStampPreview(); });
+$('#btnClearPad').addEventListener('click', ()=> clientPad.clear());
+$('#btnSaveSig').addEventListener('click', ()=>{
+  if(clientPad.isBlank()){ alert('畫布是空的：請先簽名再儲存。'); return; }
+  $('#clientSigSaved').value = clientPad.toDataURL();
+  refreshClientSigPreview();
+  alert('已儲存個案簽名 ✅');
+});
+$('#btnClearSaved').addEventListener('click', ()=>{
+  if(!confirm('要清除已儲存的個案簽名嗎？')) return;
+  $('#clientSigSaved').value='';
+  clientPad.clear();
+  refreshClientSigPreview();
+});
+
+$('#btnExport').addEventListener('click', async ()=>{
+  if(!$('#caseNo').value.trim()){ alert('請先輸入案號。'); return; }
+  if(!$('#caseName').value.trim()){ alert('請先輸入姓名。'); return; }
+  if(!$('#agreedPlan').checked){ const ok=confirm('尚未勾選「已確認並同意輔導計劃」，仍要匯出嗎？'); if(!ok) return; }
+  if(!$('#clientSigSaved').value){ const ok=confirm('尚未儲存簽名，仍要匯出嗎？'); if(!ok) return; }
+
+  const data={
+    schema:'tpe-soc-labor-form4-signature/v2',
+    generatedAt:new Date().toISOString(),
+    signDate:todayISO(),
+    caseInfo:{ caseNo:$('#caseNo').value.trim(), caseName:$('#caseName').value.trim() },
+    clientConfirmation:{ agreedPlan:$('#agreedPlan').checked, agreedPlanLabel:'已確認並同意輔導計劃' },
+    signatures:{ clientSignature:$('#clientSigSaved').value || '' }
+  };
+
+  const safeName=(data.caseInfo.caseNo || data.caseInfo.caseName || '未命名').replace(/[\\/:*?"<>|]/g,'_');
+  try{ await shareOrDownloadJson(`附表4_民眾簽名_${safeName}.json`, JSON.stringify(data, null, 2)); }
+  catch(err){ console.error(err); alert('匯出失敗，請再試一次。'); }
+});
 </script>
 </body>
 </html>
-
